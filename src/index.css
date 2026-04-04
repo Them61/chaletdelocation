@@ -6,8 +6,12 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply font-sans text-black bg-white antialiased;
+    @apply font-sans text-black bg-white antialiased overflow-x-hidden;
   }
 }
 

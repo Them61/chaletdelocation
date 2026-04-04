@@ -55,25 +55,25 @@ const Navbar = () => {
   return (
     <motion.nav 
       style={{ y, scale, opacity, x: "-50%" }}
-      className="fixed top-6 left-1/2 z-50 w-[90%] max-w-4xl pointer-events-none"
+      className="fixed top-3 left-1/2 z-50 w-[calc(100%-1rem)] sm:w-[92%] max-w-4xl pointer-events-none md:top-6"
     >
-      <div className="glass rounded-full px-6 py-3 flex items-center justify-between shadow-lg border border-white/10 pointer-events-auto">
+      <div className="glass rounded-[28px] px-4 py-2.5 flex items-center justify-between shadow-lg border border-white/10 pointer-events-auto sm:px-5 md:rounded-full md:px-6 md:py-3">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
-            <Home className="text-white w-4 h-4" />
+          <div className="w-7 h-7 bg-black rounded-full flex items-center justify-center md:w-8 md:h-8">
+            <Home className="text-white w-3.5 h-3.5 md:w-4 md:h-4" />
           </div>
-          <div className="text-xs font-bold leading-tight uppercase tracking-tighter">
+          <div className="text-[11px] font-bold leading-tight uppercase tracking-tight sm:text-xs sm:tracking-tighter">
             Mont-Tremblant <br /> Chalet de Luxe
           </div>
         </div>
         
-        <div className="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-widest">
+        <div className="hidden lg:flex items-center gap-8 text-xs font-medium uppercase tracking-widest">
           <a href="#apercu" className="hover:opacity-50 transition-opacity">Aperçu</a>
           <a href="#galerie" className="hover:opacity-50 transition-opacity">Galerie</a>
           <a href="#emplacement" className="hover:opacity-50 transition-opacity">Emplacement</a>
         </div>
 
-        <a href="#contact" className="bg-black text-white text-[10px] uppercase font-bold px-5 py-2.5 rounded-full tracking-widest hover:scale-105 transition-transform">
+        <a href="#contact" className="bg-black text-white text-[10px] uppercase font-bold px-4 py-2.5 rounded-full tracking-[0.2em] hover:scale-105 transition-transform sm:px-5">
           Contact
         </a>
       </div>
@@ -92,7 +92,7 @@ const Hero = () => {
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
   return (
-    <section ref={containerRef} className="relative h-screen min-h-[700px] overflow-hidden flex flex-col justify-end pb-20 px-6 md:px-12">
+    <section ref={containerRef} className="relative flex min-h-[640px] h-screen flex-col justify-end overflow-hidden px-4 pb-10 pt-28 sm:min-h-[680px] sm:px-6 sm:pb-14 md:min-h-[700px] md:px-12 md:pb-20 md:pt-0">
       <motion.div style={{ y }} className="absolute inset-0 z-0">
         <img 
           src="https://framerusercontent.com/images/g2EVwocRIbS7ZhPCbe7O1TUDS8.jpg" 
@@ -108,9 +108,9 @@ const Hero = () => {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: ANIMATION_EASE }}
-          className="mb-12"
+          className="mb-8 sm:mb-10 md:mb-12"
         >
-          <h1 className="text-white text-5xl md:text-8xl font-medium tracking-tighter leading-[0.9] max-w-4xl">
+          <h1 className="max-w-4xl text-3xl font-medium leading-[0.92] tracking-tight text-white sm:text-5xl md:text-8xl md:tracking-tighter">
             14 CHEMIN DU RUISSEAU, MONT-TREMBLANT, QC
           </h1>
         </motion.div>
@@ -119,23 +119,23 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 1 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/20 pt-8"
+          className="grid grid-cols-2 gap-x-4 gap-y-6 border-t border-white/20 pt-6 sm:gap-x-6 sm:pt-8 md:grid-cols-4 md:gap-8"
         >
           <div className="text-white/60 uppercase text-[10px] font-bold tracking-widest">
             Type de propriété
-            <div className="text-white text-xl md:text-2xl font-medium tracking-tight mt-1">Chalet</div>
+            <div className="mt-1 text-lg font-medium tracking-tight text-white sm:text-xl md:text-2xl">Chalet</div>
           </div>
           <div className="text-white/60 uppercase text-[10px] font-bold tracking-widest">
             Taille du terrain
-            <div className="text-white text-xl md:text-2xl font-medium tracking-tight mt-1">1.5 Acres</div>
+            <div className="mt-1 text-lg font-medium tracking-tight text-white sm:text-xl md:text-2xl">1.5 Acres</div>
           </div>
           <div className="text-white/60 uppercase text-[10px] font-bold tracking-widest">
             Année de construction
-            <div className="text-white text-xl md:text-2xl font-medium tracking-tight mt-1">Juin 2013</div>
+            <div className="mt-1 text-lg font-medium tracking-tight text-white sm:text-xl md:text-2xl">Juin 2013</div>
           </div>
           <div className="text-white/60 uppercase text-[10px] font-bold tracking-widest">
             Disponibilité
-            <div className="text-white text-xl md:text-2xl font-medium tracking-tight mt-1">À Vendre</div>
+            <div className="mt-1 text-lg font-medium tracking-tight text-white sm:text-xl md:text-2xl">À Vendre</div>
           </div>
         </motion.div>
       </div>
@@ -145,11 +145,11 @@ const Hero = () => {
 
 const Overview = () => {
   return (
-    <section id="apercu" className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
-      <div className="grid md:grid-cols-2 gap-16 items-start">
+    <section id="apercu" className="scroll-mt-24 max-w-7xl mx-auto px-4 py-16 sm:px-6 sm:py-20 md:px-12 md:py-24">
+      <div className="grid items-start gap-10 md:grid-cols-2 md:gap-16">
         <div>
           <div className="text-[10px] uppercase font-bold tracking-widest text-black/40 mb-4">Aperçu</div>
-          <h2 className="text-3xl md:text-4xl font-medium tracking-tight leading-tight mb-12">
+          <h2 className="mb-8 text-2xl font-medium leading-tight tracking-tight sm:text-3xl md:mb-12 md:text-4xl">
             CHALET CHALEUREUX À MONT-TREMBLANT, QC, DOTÉ D'UNE CUISINE MODERNE, D'UN FOYER AU BOIS ET D'UNE TERRASSE PRIVÉE. À VENDRE.
           </h2>
           
@@ -162,7 +162,7 @@ const Overview = () => {
               { icon: ParkingCircle, label: "Stationnement" },
               { icon: Sun, label: "Pièces ensoleillées" },
             ].map((item, i) => (
-              <div key={i} className="bg-white p-8 flex flex-col items-center justify-center gap-3 text-center">
+              <div key={i} className="bg-white p-5 flex flex-col items-center justify-center gap-3 text-center sm:p-6 md:p-8">
                 <item.icon className="w-5 h-5 text-black/20" />
                 <span className="text-xs font-bold uppercase tracking-widest">{item.label}</span>
               </div>
@@ -170,15 +170,15 @@ const Overview = () => {
           </div>
         </div>
 
-        <div className="relative rounded-3xl overflow-hidden aspect-[4/5]">
+        <div className="relative overflow-hidden rounded-3xl aspect-[4/5] sm:aspect-[5/6] md:aspect-[4/5]">
           <img 
             src="https://framerusercontent.com/images/38TIysPAJmQtVo0veMaBA1m7ig.jpg" 
             alt="Vue de la terrasse" 
             className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute bottom-8 left-8 right-8 glass p-8 rounded-2xl">
-            <p className="text-sm italic leading-relaxed mb-4">
+          <div className="absolute bottom-4 left-4 right-4 glass p-5 rounded-2xl sm:bottom-6 sm:left-6 sm:right-6 sm:p-6 md:bottom-8 md:left-8 md:right-8 md:p-8">
+            <p className="text-sm italic leading-relaxed mb-4 sm:text-[15px]">
               "Ce chalet a été un havre de paix et un endroit spécial pour nous. Nous espérons qu'il apportera autant de confort et de joie à vous qu'il en a apporté à notre famille."
             </p>
             <div className="text-[10px] font-bold uppercase tracking-widest">Jack Simons, Propriétaire</div>
@@ -202,14 +202,14 @@ const Gallery = () => {
   ];
 
   return (
-    <section id="galerie" className="py-24 bg-black text-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="text-center mb-20">
+    <section id="galerie" className="scroll-mt-24 bg-black py-16 text-white sm:py-20 md:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <div className="text-center mb-12 sm:mb-16 md:mb-20">
           <div className="text-[10px] uppercase font-bold tracking-widest text-white/40 mb-4">Galerie</div>
-          <h2 className="text-4xl md:text-6xl font-medium tracking-tighter">VISITE VISUELLE DE VOTRE FUTURE DEMEURE</h2>
+          <h2 className="text-3xl font-medium tracking-tight sm:text-4xl md:text-6xl md:tracking-tighter">VISITE VISUELLE DE VOTRE FUTURE DEMEURE</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 md:gap-6">
           {images.map((src, i) => (
             <motion.div 
               key={i}
@@ -235,8 +235,8 @@ const Gallery = () => {
 
 const VirtualTour = () => {
   return (
-    <section className="py-24 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto relative rounded-[40px] overflow-hidden h-[600px] flex items-center justify-center text-center">
+    <section className="px-4 py-16 sm:px-6 sm:py-20 md:px-12 md:py-24">
+      <div className="max-w-7xl mx-auto relative flex h-[460px] items-center justify-center overflow-hidden rounded-[28px] text-center sm:h-[520px] sm:rounded-[32px] md:h-[600px] md:rounded-[40px]">
         <img 
           src="https://framerusercontent.com/images/Zn335wCM99XIXHMtqOgnM0KWdw.jpeg" 
           alt="Visite virtuelle" 
@@ -244,10 +244,10 @@ const VirtualTour = () => {
           referrerPolicy="no-referrer"
         />
         <div className="absolute inset-0 bg-black/40" />
-        <div className="relative z-10 glass p-12 rounded-3xl max-w-md mx-auto shadow-2xl">
+        <div className="relative z-10 mx-auto max-w-[18rem] rounded-3xl glass p-6 shadow-2xl sm:max-w-md sm:p-8 md:p-12">
           <div className="text-[10px] uppercase font-bold tracking-widest text-black/40 mb-4">Visite 3D</div>
-          <h3 className="text-3xl font-medium tracking-tight mb-8">PROFITEZ D'UNE VISITE VIRTUELLE COMPLÈTE</h3>
-          <button className="bg-black text-white text-[10px] uppercase font-bold px-8 py-4 rounded-full tracking-widest hover:scale-105 transition-transform flex items-center gap-2 mx-auto">
+          <h3 className="mb-6 text-2xl font-medium tracking-tight sm:mb-8 sm:text-3xl">PROFITEZ D'UNE VISITE VIRTUELLE COMPLÈTE</h3>
+          <button className="mx-auto flex items-center gap-2 rounded-full bg-black px-6 py-3.5 text-[10px] font-bold uppercase tracking-widest text-white transition-transform hover:scale-105 sm:px-8 sm:py-4">
             Faire la visite <ArrowUpRight className="w-4 h-4" />
           </button>
         </div>
@@ -294,20 +294,20 @@ const Features = () => {
   ];
 
   return (
-    <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
-      <div className="text-center mb-20">
+    <section className="max-w-7xl mx-auto px-4 py-16 sm:px-6 sm:py-20 md:px-12 md:py-24">
+      <div className="text-center mb-12 sm:mb-16 md:mb-20">
         <div className="text-[10px] uppercase font-bold tracking-widest text-black/40 mb-4">Caractéristiques & Commodités</div>
-        <h2 className="text-4xl md:text-6xl font-medium tracking-tighter">CONÇU POUR LA VIE DE TOUS LES JOURS</h2>
+        <h2 className="text-3xl font-medium tracking-tight sm:text-4xl md:text-6xl md:tracking-tighter">CONÇU POUR LA VIE DE TOUS LES JOURS</h2>
       </div>
 
-      <div className="grid gap-24">
+      <div className="grid gap-16 sm:gap-20 md:gap-24">
         {categories.map((cat, i) => (
-          <div key={i} className={`grid md:grid-cols-2 gap-12 items-center ${i % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
+          <div key={i} className={`grid items-center gap-8 sm:gap-10 md:grid-cols-2 md:gap-12 ${i % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
             <div className={i % 2 === 1 ? 'md:order-2' : ''}>
               <div className="text-[10px] uppercase font-bold tracking-widest text-black/40 mb-6">{cat.title}</div>
               <div className="grid gap-3">
                 {cat.items.map((item, j) => (
-                  <div key={j} className="flex items-center gap-4 bg-black/5 p-5 rounded-2xl border border-black/5 hover:bg-black/10 transition-colors">
+                  <div key={j} className="flex items-center gap-4 rounded-2xl border border-black/5 bg-black/5 p-4 transition-colors hover:bg-black/10 sm:p-5">
                     <item.icon className="w-5 h-5 text-black/40" />
                     <span className="text-xs font-bold uppercase tracking-widest">{item.label}</span>
                   </div>
@@ -331,8 +331,8 @@ const Features = () => {
 
 const Location = () => {
   return (
-    <section id="emplacement" className="py-24 px-6 md:px-12 bg-black text-white">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+    <section id="emplacement" className="scroll-mt-24 bg-black px-4 py-16 text-white sm:px-6 sm:py-20 md:px-12 md:py-24">
+      <div className="max-w-7xl mx-auto grid items-center gap-10 md:grid-cols-2 md:gap-16">
         <div className="rounded-3xl overflow-hidden aspect-video md:aspect-square">
           <img 
             src="https://framerusercontent.com/images/hbfDWZeh08oXxnFTaJL97mejC8.jpg" 
@@ -343,8 +343,8 @@ const Location = () => {
         </div>
         <div>
           <div className="text-[10px] uppercase font-bold tracking-widest text-white/40 mb-4">Emplacement</div>
-          <h2 className="text-4xl md:text-6xl font-medium tracking-tighter mb-8">ÉVADEZ-VOUS DE LA VILLE, RESTEZ CONNECTÉ</h2>
-          <p className="text-white/60 text-lg leading-relaxed mb-12">
+          <h2 className="mb-6 text-3xl font-medium tracking-tight sm:text-4xl md:mb-8 md:text-6xl md:tracking-tighter">ÉVADEZ-VOUS DE LA VILLE, RESTEZ CONNECTÉ</h2>
+          <p className="mb-8 text-base leading-relaxed text-white/70 sm:text-lg md:mb-12">
             Charmant chalet à Mont-Tremblant, entouré par la nature et à proximité des sentiers, des boutiques du village et des services. Situé dans un secteur prisé, il est parfait pour une résidence permanente ou des escapades de week-end.
           </p>
 
@@ -356,14 +356,14 @@ const Location = () => {
               { label: "Région", value: "Laurentides" },
               { label: "Code Postal", value: "J8E 1A1" },
             ].map((item, i) => (
-              <div key={i} className="flex justify-between items-center border-b border-white/5 pb-4">
+              <div key={i} className="flex flex-col items-start gap-2 border-b border-white/5 pb-4 sm:flex-row sm:items-center sm:justify-between">
                 <span className="text-[10px] uppercase font-bold tracking-widest text-white/40">{item.label}</span>
                 <span className="text-sm font-medium">{item.value}</span>
               </div>
             ))}
           </div>
           
-          <button className="mt-12 w-full bg-white text-black text-[10px] uppercase font-bold px-8 py-5 rounded-full tracking-widest hover:scale-105 transition-transform flex items-center justify-center gap-2">
+          <button className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-[10px] font-bold uppercase tracking-widest text-black transition-transform hover:scale-105 sm:mt-10 sm:py-5 md:mt-12">
             Voir sur la carte <MapPin className="w-4 h-4" />
           </button>
         </div>
@@ -374,53 +374,53 @@ const Location = () => {
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
-      <div className="text-center mb-20">
+    <section id="contact" className="scroll-mt-24 max-w-7xl mx-auto px-4 py-16 sm:px-6 sm:py-20 md:px-12 md:py-24">
+      <div className="text-center mb-12 sm:mb-16 md:mb-20">
         <div className="text-[10px] uppercase font-bold tracking-widest text-black/40 mb-4">En savoir plus</div>
-        <h2 className="text-4xl md:text-6xl font-medium tracking-tighter">PLANIFIER UNE VISITE OU POSER UNE QUESTION</h2>
+        <h2 className="text-3xl font-medium tracking-tight sm:text-4xl md:text-6xl md:tracking-tighter">PLANIFIER UNE VISITE OU POSER UNE QUESTION</h2>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-12">
-        <div className="bg-black/5 p-12 rounded-[40px] border border-black/5">
+      <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+        <div className="rounded-[28px] border border-black/5 bg-black/5 p-6 sm:p-8 md:rounded-[40px] md:p-12">
           <div className="text-[10px] uppercase font-bold tracking-widest text-black/40 mb-6">Agence</div>
-          <h3 className="text-2xl font-medium mb-8">Immobilier Laurentides</h3>
+          <h3 className="mb-6 text-xl font-medium sm:mb-8 sm:text-2xl">Immobilier Laurentides</h3>
           <div className="flex flex-col gap-4">
-            <button className="flex items-center justify-between bg-white p-6 rounded-2xl border border-black/5 hover:shadow-md transition-all">
+            <button className="flex items-center justify-between rounded-2xl border border-black/5 bg-white p-4 transition-all hover:shadow-md sm:p-5 md:p-6">
               <span className="text-xs font-bold uppercase tracking-widest">Courriel Agence</span>
               <Mail className="w-4 h-4" />
             </button>
-            <button className="flex items-center justify-between bg-white p-6 rounded-2xl border border-black/5 hover:shadow-md transition-all">
+            <button className="flex items-center justify-between rounded-2xl border border-black/5 bg-white p-4 transition-all hover:shadow-md sm:p-5 md:p-6">
               <span className="text-xs font-bold uppercase tracking-widest">Appeler Agence</span>
               <Phone className="w-4 h-4" />
             </button>
-            <button className="flex items-center justify-between bg-white p-6 rounded-2xl border border-black/5 hover:shadow-md transition-all">
+            <button className="flex items-center justify-between rounded-2xl border border-black/5 bg-white p-4 transition-all hover:shadow-md sm:p-5 md:p-6">
               <span className="text-xs font-bold uppercase tracking-widest">Site Web</span>
               <Globe className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        <div className="bg-black/5 p-12 rounded-[40px] border border-black/5">
+        <div className="rounded-[28px] border border-black/5 bg-black/5 p-6 sm:p-8 md:rounded-[40px] md:p-12">
           <div className="text-[10px] uppercase font-bold tracking-widest text-black/40 mb-6">Courtier</div>
-          <div className="flex items-center gap-6 mb-8">
+          <div className="mb-6 flex flex-col items-start gap-4 sm:mb-8 sm:flex-row sm:items-center sm:gap-6">
             <img 
               src="https://framerusercontent.com/images/lOPtlrWV17jO51zA0VMwKOfTX4.png" 
               alt="Sarah Tremblay" 
               className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-sm"
               referrerPolicy="no-referrer"
             />
-            <h3 className="text-2xl font-medium">Sarah Tremblay</h3>
+            <h3 className="text-xl font-medium sm:text-2xl">Sarah Tremblay</h3>
           </div>
           <div className="flex flex-col gap-4">
-            <button className="flex items-center justify-between bg-white p-6 rounded-2xl border border-black/5 hover:shadow-md transition-all">
+            <button className="flex items-center justify-between rounded-2xl border border-black/5 bg-white p-4 transition-all hover:shadow-md sm:p-5 md:p-6">
               <span className="text-xs font-bold uppercase tracking-widest">Courriel Courtier</span>
               <Mail className="w-4 h-4" />
             </button>
-            <button className="flex items-center justify-between bg-white p-6 rounded-2xl border border-black/5 hover:shadow-md transition-all">
+            <button className="flex items-center justify-between rounded-2xl border border-black/5 bg-white p-4 transition-all hover:shadow-md sm:p-5 md:p-6">
               <span className="text-xs font-bold uppercase tracking-widest">Appeler Courtier</span>
               <Phone className="w-4 h-4" />
             </button>
-            <button className="flex items-center justify-between bg-white p-6 rounded-2xl border border-black/5 hover:shadow-md transition-all">
+            <button className="flex items-center justify-between rounded-2xl border border-black/5 bg-white p-4 transition-all hover:shadow-md sm:p-5 md:p-6">
               <span className="text-xs font-bold uppercase tracking-widest">LinkedIn</span>
               <Linkedin className="w-4 h-4" />
             </button>
@@ -429,7 +429,7 @@ const Contact = () => {
       </div>
       
       <div className="mt-12 text-center">
-        <button className="bg-black text-white text-[10px] uppercase font-bold px-12 py-6 rounded-full tracking-widest hover:scale-105 transition-transform">
+        <button className="w-full rounded-full bg-black px-10 py-4 text-[10px] font-bold uppercase tracking-widest text-white transition-transform hover:scale-105 sm:w-auto sm:px-12 sm:py-6">
           Réserver une visite
         </button>
       </div>
@@ -439,18 +439,17 @@ const Contact = () => {
 
 const Footer = () => {
   return (
-    <footer className="py-12 px-6 md:px-12 border-t border-black/5">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+    <footer className="border-t border-black/5 px-4 py-10 sm:px-6 md:px-12 md:py-12">
+      <div className="max-w-7xl mx-auto flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center md:gap-8">
         <div className="flex items-center gap-2">
           <div className="w-6 h-6 bg-black rounded-full flex items-center justify-center">
             <Home className="text-white w-3 h-3" />
           </div>
           <span className="text-[10px] font-bold uppercase tracking-widest">© 2026 Chalet de Luxe Tremblant</span>
         </div>
-        <div className="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-black/40">
+        <div className="flex flex-wrap gap-x-6 gap-y-3 text-[10px] font-bold uppercase tracking-widest text-black/40">
           <a href="#" className="hover:text-black transition-colors">Confidentialité</a>
           <a href="#" className="hover:text-black transition-colors">Conditions</a>
-          <a href="#" className="hover:text-black transition-colors">Framer</a>
         </div>
       </div>
     </footer>
